@@ -2,6 +2,22 @@
 
 A clean, white, professional admin dashboard for an online store in Pakistan — products, orders, customers and sales statistics, with login-protected APIs. Prices are in PKR and the seed data uses Pakistani customer names and cities.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    UI[React + Vite + Tailwind UI<br/>Dashboard / Products<br/>Customers / Orders] -->|REST /api + JWT Bearer| API[FastAPI backend<br/>Pydantic validation]
+    API --> AUTH[Auth<br/>PBKDF2 hashing, HS256 JWT]
+    API --> DB[(SQLite<br/>auto-created + seeded, PKR data)]
+    API --> STOCK[Order flow<br/>create decrements stock<br/>delete restores unless cancelled]
+    API --> CSV[CSV export<br/>GET /api/orders/export.csv]
+    API -->|stats, charts, top products| UI
+```
+
+Every API route except `/api/health` and `/api/auth/login` requires a JWT
+Bearer token. Duplicate product SKU/name and customer email return `409`,
+and products/customers used by orders cannot be deleted (`409`).
+
 ## Login
 
 - Username: `admin`
@@ -98,3 +114,4 @@ ecommerce-admin-dashboard/
   backend/   main.py, requirements.txt, requirements-dev.txt, tests/  (app.db auto-created)
   frontend/  Vite + React + Tailwind app (src/App.jsx)
 ```
+
