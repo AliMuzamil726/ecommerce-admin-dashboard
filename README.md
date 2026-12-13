@@ -1,5 +1,7 @@
 # Ecommerce Admin Dashboard
 
+[![CI](https://github.com/AliMuzamil726/ecommerce-admin-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/AliMuzamil726/ecommerce-admin-dashboard/actions/workflows/ci.yml)
+
 A clean, white, professional admin dashboard for an online store in Pakistan — products, orders, customers and sales statistics, with login-protected APIs. Prices are in PKR and the seed data uses Pakistani customer names and cities.
 
 ## Architecture
