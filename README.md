@@ -4,6 +4,22 @@
 
 A clean, white, professional admin dashboard for an online store in Pakistan — products, orders, customers and sales statistics, with login-protected APIs. Prices are in PKR and the seed data uses Pakistani customer names and cities.
 
+![Ecommerce Admin Dashboard](https://raw.githubusercontent.com/AliMuzamil726/portfolio/main/assets/ecommerce-admin-dashboard.png)
+
+## Demo & proof
+
+- **Try it locally:** double-click `START_ECOMMERCE_ADMIN_DASHBOARD.bat`
+  (Windows) — it sets up the environment, starts backend + frontend and opens
+  the app. Sign in with the seeded demo admin login below; products, orders
+  and customers are seeded sample data (PKR), created automatically on
+  first run.
+- **Verified by CI:** the badge above runs on every push — backend
+  `pytest` suite (9 API tests: auth, order stock decrement/cancel-restore,
+  duplicate SKU, validation, pagination/search/sort, CSV export) plus a
+  production frontend build.
+- No hosted live demo yet; the screenshot above is the real dashboard from
+  the seeded demo data.
+
 ## Architecture
 
 ```mermaid
